@@ -1,7 +1,6 @@
 package ds_lecture_26;
 
 import java.util.ArrayDeque;
-
 import java.util.LinkedList;
 import java.util.List;
 
@@ -144,6 +143,7 @@ public class WeightedListGraph implements weightedGraph {
 	
 	public Iterable<Edge> Dijkstra(int start, int distance[]){
 		boolean[] found = new boolean[size()];
+		ArrayDeque<Edge> dijkstraResult = new ArrayDeque<>();
 		
 		for (int v = 0; v < size(); v++) distance[v] = Integer.MAX_VALUE;
 		for (Edge e : adj[start]) distance[e.to] = e.weight;
@@ -157,17 +157,26 @@ public class WeightedListGraph implements weightedGraph {
 				if(!found[e.to]) distance[e.to] = e.weight;
 		}
 		
-		return null;
+		return dijkstraResult;
 	}
 	
 	//implement find vertex in int[] distance
 	public int Choose(boolean[] found, int[] distance) {
 		for(int i = 0; i < size(); i++) {
 			int min = Integer.MAX_VALUE;
-			for(int k : distance) min = min > k ? k : min;	//find the min value in []
 			
+			for(int k = 0; k < distance.length; k++) {
+				if(found[k]) continue;
+				else min = min > distance[k] ? distance[k] : min;
+			}
+			
+			//return minimum weight vertex
+			for(int j = 0; j < distance.length; j++) {
+				if(distance[j] == min)
+					if(found[j]) continue;
+					else return j;
+			}
 		}
-		
-		return 0;
+		return -1;
 	}
 }
