@@ -150,7 +150,24 @@ public class WeightedListGraph implements weightedGraph {
 		distance[start] = 0;
 		found[start] = true;
 		
-		return null;
+		for (int i = 0; i < size()-1; i++) {
+			int temp = Choose(found, distance);
+			found[temp] = true;
+			for(Edge e : adj[temp])
+				if(!found[e.to]) distance[e.to] = e.weight;
+		}
 		
+		return null;
+	}
+	
+	//implement find vertex in int[] distance
+	public int Choose(boolean[] found, int[] distance) {
+		for(int i = 0; i < size(); i++) {
+			int min = Integer.MAX_VALUE;
+			for(int k : distance) min = min > k ? k : min;	//find the min value in []
+			
+		}
+		
+		return 0;
 	}
 }
