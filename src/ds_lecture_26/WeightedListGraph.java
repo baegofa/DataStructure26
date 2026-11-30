@@ -141,42 +141,39 @@ public class WeightedListGraph implements weightedGraph {
 		return answer;
 	}
 	
-	public Iterable<Edge> Dijkstra(int start, int distance[]){
+	public void dijkstra(int start, int distance[]){
 		boolean[] found = new boolean[size()];
-		ArrayDeque<Edge> dijkstraResult = new ArrayDeque<>();
 		
+		//초기의 거리를 설정 : 기준점에 연결되어 있으면 e.weight, 아니면 Int.Max
 		for (int v = 0; v < size(); v++) distance[v] = Integer.MAX_VALUE;
 		for (Edge e : adj[start]) distance[e.to] = e.weight;
-		distance[start] = 0;
-		found[start] = true;
+		distance[start]	 = 0; found[start] = true;
 		
-		for (int i = 0; i < size()-1; i++) {
-			int temp = Choose(found, distance);
-			found[temp] = true;
-			for(Edge e : adj[temp])
-				if(!found[e.to]) distance[e.to] = e.weight;
+		//distance[e.to]는 "u"로부터 나가는 weight를 반영하기 전의 거리를 의미함.
+		//따라서 "u"를 거쳐가는 것이 더 짧으면 업데이트
+		for (int v = 0; v < size()-2; v++) {
+			int u = choose(distance, found);
+			if (u == -1) {System.out.println("연결되지 않은 그래프입니다.\n"); return;}
+			found[u] = true;
+			for (Edge e : adj[u])
+				if (found[e.to] == false)
+					if(distance[e.to] > distance[u] + e.weight)
+						distance[e.to] = distance[u] + e.weight;
 		}
 		
-		return dijkstraResult;
 	}
 	
 	//implement find vertex in int[] distance
-	public int Choose(boolean[] found, int[] distance) {
-		for(int i = 0; i < size(); i++) {
-			int min = Integer.MAX_VALUE;
-			
-			for(int k = 0; k < distance.length; k++) {
-				if(found[k]) continue;
-				else min = min > distance[k] ? distance[k] : min;
-			}
-			
-			//return minimum weight vertex
-			for(int j = 0; j < distance.length; j++) {
-				if(distance[j] == min)
-					if(found[j]) continue;
-					else return j;
+	public int choose(int[] distance, boolean[] found) {
+		int minVal = Integer.MAX_VALUE;
+		int min = -1;
+		
+		for(int v = 0; v < size(); v++) {
+			if(found[v] == false && minVal > distance[v]) {
+				minVal = distance[v];
+				min = v;
 			}
 		}
-		return -1;
+		return min;
 	}
 }
