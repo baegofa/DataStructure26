@@ -150,6 +150,9 @@ public class WeightedListGraph implements weightedGraph {
 		distance[start] = 0;
 		found[start] = true;
 		
+		
+		
+		
 		return null;
 		
 	}
