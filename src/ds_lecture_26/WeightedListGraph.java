@@ -177,5 +177,14 @@ public class WeightedListGraph implements weightedGraph {
 		return min;
 	}
 	
-	//dfs,bfs 는 가중치 그래프에서 적합하지 않음. 왜냐하면 dfs, bfs는 가중치를 반영하지 못함.
+	public void floyd(int[][] distance) {
+		for (int i = 0; i < size(); i++) {
+			for (int j = 0; j < size(); j++) {
+				distance[i][j] = Integer.MAX_VALUE;
+			}
+			distance[i][i] = 0;
+			for (Edge e : adj[i])
+				distance[i][e.to] = e.weight;
+		}
+	}
 }
