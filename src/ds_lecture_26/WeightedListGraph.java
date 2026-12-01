@@ -186,13 +186,13 @@ public class WeightedListGraph implements weightedGraph {
 				distance[i][e.to] = e.weight;
 		}
 		
-		for (int i = 0; i < size(); i++) 
-			for (int j = 0; j < size(); j++) {
-				if(i == j || distance[j][i] == Integer.MAX_VALUE) continue;
-				for (int k = 0; k < size(); k++) {
-					if (i == k || distance[i][k] == Integer.MAX_VALUE) continue;
-					if (distance[j][i] + distance[i][k] < distance[j][k])
-						distance[j][k] = distance[j][i] + distance[i][k];
+		for (int k = 0; k < size(); k++) 
+			for (int i = 0; i < size(); i++) {
+				if(i == k || distance[i][k] == Integer.MAX_VALUE) continue;
+				for (int j = 0; j < size(); j++) {
+					if (j == k || distance[k][j] == Integer.MAX_VALUE) continue;
+					if (distance[i][k] + distance[k][j] < distance[i][j])
+						distance[i][j] = distance[i][k] + distance[k][j];
 				}
 			}
 		
