@@ -176,4 +176,6 @@ public class WeightedListGraph implements weightedGraph {
 		}
 		return min;
 	}
+	
+	//dfs,bfs 는 가중치 그래프에서 적합하지 않음. 왜냐하면 dfs, bfs는 가중치를 반영하지 못함.
 }
