@@ -176,4 +176,15 @@ public class WeightedListGraph implements weightedGraph {
 		}
 		return min;
 	}
+	
+	public void floyd(int[][] distance) {
+		for (int i = 0; i < size(); i++) {
+			for (int j = 0; j < size(); j++) {
+				distance[i][j] = Integer.MAX_VALUE;
+			}
+			distance[i][i] = 0;
+			for (Edge e : adj[i])
+				distance[i][e.to] = e.weight;
+		}
+	}
 }
