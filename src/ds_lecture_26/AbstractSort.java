@@ -19,7 +19,4 @@ public abstract class AbstractSort {
 			if(less(a[i],a[i-1])) return false;
 		return true;
 	}
-	
-	
-	
 }
