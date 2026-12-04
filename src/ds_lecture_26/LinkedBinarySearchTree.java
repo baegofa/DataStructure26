@@ -12,7 +12,7 @@ class Node<K,V>{
 		this.val = val;
 	}
 }
-
+//트리 ,연결 리스트, 그래프
 public class LinkedBinarySearchTree<K extends Comparable<K>,V>{
 	protected Node<K,V> root;
 	

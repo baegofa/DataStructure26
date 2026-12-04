@@ -180,6 +180,7 @@ public class WeightedListGraph implements weightedGraph {
 	public void floyd(int[][] distance) {
 		for (int i = 0; i < size(); i++) {
 			distance[i][i] = 0;
+			
 			for (int j = 0; j < size(); j++) 
 				distance[i][j] = Integer.MAX_VALUE;
 			for (Edge e : adj[i])
